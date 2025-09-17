@@ -17,7 +17,8 @@ TRUST_INI=RK3568TRUST.ini
 MINIALL_INI=RK3568MINIALL.ini
 
 RKBIN=edk2-rockchip-non-osi/rkbin
-FIRMWARE_VER="$(git describe --tags --dirty)"
+#FIRMWARE_VER="$(git describe --tags --dirty)"
+FIRMWARE_VER="v1.2-15-g585f501"
 
 fetch_deps() {
 	git submodule update --init --recursive
@@ -114,6 +115,10 @@ for board in ${RKUEFIBOARDS}; do
 		build_uefi Radxa Zero-3W
 		build_fit Zero-3W rk3566-radxa-zero-3w
 		;;
+    ROCK-3C)
+        build_uefi Radxa Rock-3C
+        build_fit Rock-3C rk3566-radxa-rock-3c
+        ;;
 	*)
 		echo "Unknown board ${board}"
 		exit 1
